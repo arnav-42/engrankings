@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology — EngRankings</title>
+  <link rel="stylesheet" href="styles.css?v=0.5.0">
+</head>
+<body class="ranking-page methodology-page">
+  <a class="cs-skip" href="#main">Skip to methodology</a>
+
+  <main id="main" class="cs-shell">
+    <section class="cs-intro">
+      <h1>Methodology</h1>
+      <p class="cs-release"><a href="./">Back to rankings</a></p>
+    </section>
+
+    <section class="cs-method-content" aria-labelledby="method-heading">
+      <div class="cs-method-inputs">
+        <article><strong class="cs-method-weight">45%</strong><h3>Research</h3><p>Fractional paper credit (<strong>P</strong>) from 2021–2025 across the included engineering venues. Each paper’s credit is divided among its authors and matched university affiliations.</p></article>
+        <article><strong class="cs-method-weight">45%</strong><h3>Industry</h3><p>Industry credit (<strong>I</strong>) when a different author on the same paper has a company affiliation. <strong>I/P</strong> is shown for context, but is not a separate score.</p></article>
+        <article><strong class="cs-method-weight">10%</strong><h3>Earnings</h3><p>Published engineering earnings matched by field (CIP4) and degree level. Program-level percentiles are summarized using the median.</p></article>
+      </div>
+
+      <div class="cs-method-callout">Only schools with published research, industry, and engineering earnings data appear on the main list.</div>
+
+      <div class="cs-method-heading cs-venue-heading">
+        <h2>Venue registry</h2>
+        <p>These are the publication venues used for the research component.</p>
+      </div>
+      <div class="cs-controls cs-venue-controls">
+        <label class="cs-search"><span>Search venues</span><input type="search" id="venue-search" placeholder="Search venues and areas"></label>
+      </div>
+      <div class="cs-venue-count"><span id="venue-count">Loading venues…</span></div>
+      <div class="cs-table-wrap">
+        <table class="cs-table venue-table">
+          <thead><tr><th scope="col">Venue</th><th scope="col">Area</th><th scope="col">Source ID</th></tr></thead>
+          <tbody id="venue-rows"><tr><td colspan="3" class="empty">Loading venue registry…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="fine cs-sources">Sources: <a href="https://help.openalex.org/data/works/attributes/">OpenAlex works</a>, <a href="https://help.openalex.org/data/authorships/">authorships</a>, <a href="https://help.openalex.org/data/institution-types/">institution types</a>, and <a href="https://collegescorecard.ed.gov/assets/FieldOfStudyDataDocumentation.pdf">College Scorecard field-of-study methodology</a>.</p>
+    </section>
+  </main>
+
+  <script src="methodology.js?v=0.6.0" defer></script>
+</body>
+</html>

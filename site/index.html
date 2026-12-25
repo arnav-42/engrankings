@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Engineering institution rankings based on research, industry collaboration, and early-career outcomes.">
+  <title>EngRankings — Engineering institution rankings</title>
+  <link rel="stylesheet" href="styles.css?v=0.5.0">
+</head>
+<body class="ranking-page">
+  <a class="cs-skip" href="#main">Skip to rankings</a>
+  <main id="main" class="cs-shell">
+    <section class="cs-intro">
+      <h1>Engineering institution rankings</h1>
+      <p class="cs-release">199 U.S. institutions · <a href="methodology.html">Methodology</a></p>
+    </section>
+
+    <section class="cs-ranking" id="results" aria-label="Rankings">
+      <div class="cs-controls">
+        <label class="cs-search"><span>Search schools</span><input id="search" type="search" placeholder="Search schools" autocomplete="off"></label>
+        <label class="cs-sort"><span>Sort by</span><select id="sort"><option value="overall_score">Overall score</option><option value="research_index">Research score</option><option value="earnings_index">Earnings score</option><option value="industry_index">Industry score</option></select></label>
+      </div>
+      <div class="cs-table-wrap">
+        <table class="canonical-table cs-table">
+          <thead><tr><th scope="col">Rank</th><th scope="col">Institution</th><th scope="col" id="metric-heading" class="metric-heading num"></th></tr></thead>
+          <tbody id="rows"><tr><td colspan="3" class="empty">Loading rankings…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="cs-pagination"><button id="previous" type="button">← Previous</button><span id="page-status"></span><button id="next" type="button">Next →</button></div>
+    </section>
+
+    <section class="cs-notes" aria-label="Ranking notes">
+      <p>Schools have multiple engineering programs and degree levels, so earnings are shown as individual program values in the school detail rather than as a single invented salary.</p>
+    </section>
+  </main>
+
+  <dialog id="detail" class="cs-dialog">
+    <div class="detail-head"><div><p class="cs-dialog-kicker">INSTITUTION DETAIL</p><h2 id="detail-name"></h2><p id="detail-meta"></p></div><button id="close-detail" type="button" aria-label="Close details">×</button></div>
+    <div id="detail-stats" class="detail-stats"></div>
+    <p id="detail-summary" class="fine"></p>
+    <h3>Area breakdown</h3><div id="detail-areas"></div>
+    <h3>Program earnings</h3><div id="detail-programs" class="work-list"></div>
+    <h3>Paper evidence</h3><p class="fine">Each listed credit is this school’s fractional share of one eligible work.</p><div id="detail-works" class="work-list">Loading papers…</div>
+  </dialog>
+  <script src="main.js?v=0.3.0" defer></script>
+</body>
+</html>
