@@ -34,12 +34,16 @@ function currentMetric() {
   return metrics[$('sort').value] || metrics.overall_score;
 }
 
-function filtered() {
-  const query = $('search').value.trim().toLowerCase();
+function ranked() {
   const sort = $('sort').value;
-  const rows = data.schools.filter(row => !query || row.name.toLowerCase().includes(query) || row.scorecard_name.toLowerCase().includes(query));
+  const rows = [...data.schools];
   rows.sort((a, b) => (b[sort] || 0) - (a[sort] || 0) || b.research_score - a.research_score || a.name.localeCompare(b.name));
   return rows;
+}
+
+function filtered(rows) {
+  const query = $('search').value.trim().toLowerCase();
+  return rows.filter(row => !query || row.name.toLowerCase().includes(query) || row.scorecard_name.toLowerCase().includes(query));
 }
 
 function metricText(row) {
@@ -74,7 +78,9 @@ function updateMetricHeading() {
 function render() {
   if (!data) return;
   updateMetricHeading();
-  const rows = filtered();
+  const rankedRows = ranked();
+  const rows = filtered(rankedRows);
+  const rankByRow = new Map(rankedRows.map((row, index) => [row, index + 1]));
   page = Math.min(page, Math.max(0, Math.ceil(rows.length / size) - 1));
   if ($('result-count')) $('result-count').textContent = `${fmt(rows.length, 0)} schools`;
   const body = $('rows');
@@ -92,7 +98,7 @@ function render() {
     const tr = body.insertRow();
     const rank = tr.insertCell();
     rank.className = 'rank';
-    rank.textContent = page * size + offset + 1;
+    rank.textContent = rankByRow.get(row);
 
     const school = tr.insertCell();
     school.className = 'school';
